@@ -3,3 +3,4 @@ chompjs
 bs4
 lxml
 cloudscraper
+curl_cffi

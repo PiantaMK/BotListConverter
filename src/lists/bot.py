@@ -7,11 +7,13 @@ from utils.format import SteamID
 # {"[U:1:123]": {"seen_on_tf2": true, "seen_on_l4d2": false,
 #                "detection_count": 3, "detections": [{"server", "detection", "time"}, ...]}}
 GET = "https://tritiumproject.net/trollers/rejin2026.zip"
+# used when the site (Cloudflare) and archive.org both fail; refresh it now and then
+BUNDLED = "data/rejin2026.zip"
 
 _pretty = "Rijin - Bot"
 def _main():
     ids = []
-    for name, text in getzip(GET).items():
+    for name, text in getzip(GET, BUNDLED).items():
         if not name.lower().endswith(".json"):
             continue
         for steamid, info in json.loads(text).items():

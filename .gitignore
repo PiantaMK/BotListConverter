@@ -161,3 +161,5 @@ cython_debug/
 output
 lists/*
 !lists/example.py
+# Cloudflare cookies (personal, tied to your IP)
+cloudflare.json

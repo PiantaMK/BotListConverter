@@ -49,6 +49,22 @@ python .\main.py -l bot -f ncc
 python .\main.py -l pazer -f amalgam
 ```
 ---
+# Cloudflare-protected lists (`bot`)
+Rijin's list is hosted behind a Cloudflare "Just a moment..." check. The script tries, in order:
+1. A direct download using `curl_cffi` (looks like Chrome to Cloudflare; this alone sometimes works on a home connection).
+2. The same download with a `cf_clearance` cookie from your own browser, if you set one up (below).
+3. The latest archive.org copy, if one exists.
+4. The copy bundled in `data/rejin2026.zip`, which may be outdated.
+
+To set up the cookie:
+1. Open https://tritiumproject.net/trollers/rejin2026.zip in your normal browser and let the check finish. The download starting means it worked.
+2. Press F12 -> Application (Chrome/Edge) or Storage (Firefox) -> Cookies -> `tritiumproject.net`, and copy the value of `cf_clearance`.
+3. Copy your browser's User-Agent. In the F12 console, run `navigator.userAgent`.
+4. Copy `cloudflare_example.json` to `cloudflare.json` and paste both values in.
+
+The cookie only works from the same internet connection and with the same User-Agent, and it expires after a while. When the script says it was rejected, repeat the steps. `cloudflare.json` is gitignored, so it won't get committed.
+
+---
 # Groups layout explanation
 <details>
   <summary>How to get the guild IDs</summary>
