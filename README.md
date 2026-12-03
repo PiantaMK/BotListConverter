@@ -17,7 +17,7 @@ Script that converts BotLists into a valid playerlist of a chosen format.
     - Cheater list (`cheater`)
     - Tacobot list (`tacobot`)
     - Pazer list (`pazer`)
-- Rijin's [bots.tf](https://bots.tf/) database (`bot`)
+- Rijin's bot list (`bot`)
 - megascatterbomb's Mega Cheater Database (`mcdb`)
 - Groups of your own choice (`steam`) (More details below.)
 - Sleepy List RGL bans (`sleepy-rgl`)
