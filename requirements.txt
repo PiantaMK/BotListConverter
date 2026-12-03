@@ -2,3 +2,4 @@ requests
 chompjs
 bs4
 lxml
+cloudscraper
