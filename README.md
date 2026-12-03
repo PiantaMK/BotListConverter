@@ -17,17 +17,17 @@ Script that converts BotLists into a valid playerlist of a chosen format.
     - Cheater list (`cheater`)
     - Tacobot list (`tacobot`)
     - Pazer list (`pazer`)
-- Rijin's bot list (`bot`)
+- Rijin's [bots.tf](https://bots.tf/) database (`bot`)
 - megascatterbomb's Mega Cheater Database (`mcdb`)
 - Groups of your own choice (`steam`) (More details below.)
 - Sleepy List RGL bans (`sleepy-rgl`)
 - Sleepy List bot list (`sleepy-bot`)
-- Your own ID lists (any `.py` file you add to `src/lists`, details below)
+- Your own ID list (`custom`) (HEAVILY WIP, details below)
 
 # How to use:
 1. Make sure python is installed. You can get it at https://www.python.org/downloads/. Make sure you add it to the PATH too, or else it'll be more difficult to use.
 2. Download the source and open a command prompt or powershell window where you opened it. This can be done in the File Explorer by pressing `File -> Open Windows Powershell` or clicking the directory bar, typing `cmd` and pressing Enter.
-3. Install the requirements. `python -m pip install -r requirements.txt`
+3. Install the requirements. `python -m pip install -r requirements.txt` or double-click the `install_requirements.bat` file.
 3. Run the script in the prompt you just opened. ```python .\main.py --help``` will display information on how to use it.
 4. Once you finish using it, import the newly exported playerlist into whatever training software you're using.
 
@@ -49,22 +49,6 @@ python .\main.py -l bot -f ncc
 python .\main.py -l pazer -f amalgam
 ```
 ---
-# Cloudflare-protected lists (`bot`)
-Rijin's list is hosted behind a Cloudflare "Just a moment..." check. The script tries, in order:
-1. A direct download using `curl_cffi` (looks like Chrome to Cloudflare; this alone sometimes works on a home connection).
-2. The same download with a `cf_clearance` cookie from your own browser, if you set one up (below).
-3. The latest archive.org copy, if one exists.
-4. The copy bundled in `data/rejin2026.zip`, which may be outdated.
-
-To set up the cookie:
-1. Open https://tritiumproject.net/trollers/rejin2026.zip in your normal browser and let the check finish. The download starting means it worked.
-2. Press F12 -> Application (Chrome/Edge) or Storage (Firefox) -> Cookies -> `tritiumproject.net`, and copy the value of `cf_clearance`.
-3. Copy your browser's User-Agent. In the F12 console, run `navigator.userAgent`.
-4. Copy `cloudflare_example.json` to `cloudflare.json` and paste both values in.
-
-The cookie only works from the same internet connection and with the same User-Agent, and it expires after a while. When the script says it was rejected, repeat the steps. `cloudflare.json` is gitignored, so it won't get committed.
-
----
 # Groups layout explanation
 <details>
   <summary>How to get the guild IDs</summary>
@@ -83,7 +67,7 @@ COWHOOKLOVERS
 ---
 # Credits
 - [Leadscales](https://github.com/leadscales) - for making the [original version](https://github.com/leadscales/PazerListNCC)
-- [Surepy/sleepy](https://github.com/surepy) - for the [base](https://github.com/surepy/tf2db-sleepy-list/blob/main/export_megacheaterdb_as_tf2bd.py) for the [MCDB parser](https://github.com/PiantaMK/BotListConverter/blob/main/src/lists/mcdb.py)
+- [Surepy/sleepy](https://github.com/surepy) - for the [base](https://github.com/surepy/tf2db-sleepy-list/blob/main/export_megacheaterdb_as_tf2bd.py) for the [MCDB parser](https://github.com/PiantaMK/BotListConverter/blob/main/src/parser/megadb.py)
 
 # Custom ID lists
 Create a python file in the `src/lists` directory.  
@@ -102,7 +86,7 @@ Requires:
     id2 = SteamID('STEAM_0:0:87654321').id64
     return [id1, id2]
   ```
-  A more detailed example can be found in `src/lists/_example.py`.
+  A more detailed example can be found in `lists/example.py`.
 </details>
 
 # Community server banlists

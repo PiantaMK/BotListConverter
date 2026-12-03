@@ -78,15 +78,12 @@ def save(ids, fmt, output, listname="Bot"):
 def main(lst, fmt, merge):
     ext = get_extension(fmt)
     if lst == "all":
-        lists_to_fetch = [lst for lst in LISTS if lst != "all"]
+        lists_to_fetch = [lst for lst in LISTS if lst not in ["all", "custom"]]
 
         combined_dicts = []
         for l in lists_to_fetch:
             print(f"Fetching '{get_pretty_name(l)}'...")
-            try:
-                combined_dicts.append(fetch_ids(l, True, merge))
-            except Exception as e:
-                print(f"Skipping '{get_pretty_name(l)}': {e}")
+            combined_dicts.append(fetch_ids(l, True, merge))
         merged_dict = formatutils.merge_dicts(combined_dicts)
         save(merged_dict, fmt, get_output_path("all", ext))
     else:

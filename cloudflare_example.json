@@ -1,7 +1,0 @@
-{
-    "_comment": "Copy to cloudflare.json. Values come from your own browser after opening the list URL once (see README).",
-    "tritiumproject.net": {
-        "cf_clearance": "paste the cf_clearance cookie value here",
-        "user_agent": "paste your browser's exact User-Agent here"
-    }
-}

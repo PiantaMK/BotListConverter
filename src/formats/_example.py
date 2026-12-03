@@ -1,9 +1,9 @@
-# note: relative paths are resolved from the directory you run main.py from
+# note: the main script chdirs to the root directory
 from utils.format import remove_duplicates
 import json
 
-# copy this file to a name without the leading underscore (e.g. my_list.py) to enable it
-_name = 'Example custom ID list' # display/category name
+_name = 'Example custom ID list', # display/category name
+_ext = '.json' # file extension, there will be no extension if _ext is not present
 def _main():
     dbpath = r'ugcgaming-sbpp.json' # change this to the path of your database json
 
